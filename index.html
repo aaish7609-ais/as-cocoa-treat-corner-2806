@@ -242,32 +242,71 @@
 
             .home-hero {
                 min-height: auto;
-                padding: 125px 5% 55px !important;
+                padding: 390px 5% 55px !important;
             }
 
             .hero-content {
-                padding: 30px 20px;
+                display: grid;
+                grid-template-columns: minmax(0, 0.8fr) minmax(145px, 1.15fr);
+                grid-template-areas:
+                    "heading characters"
+                    "copy characters"
+                    "primary primary"
+                    "secondary secondary";
+                gap: 8px 12px;
+                padding: 20px 14px;
                 min-height: 0;
-                text-align: center;
+                text-align: left;
             }
 
             .hero-content img {
+                grid-area: characters;
                 position: relative;
                 top: auto;
                 right: auto;
                 left: auto;
-                width: min(100%, 300px);
+                width: 100%;
+                max-width: 220px;
                 height: auto;
-                max-height: 260px;
-                margin: 0 auto 16px;
-                transform: none !important;
+                max-height: 280px;
+                margin: 0 auto;
+                transform: scale(1.12) !important;
             }
 
-            .hero-content h1,
-            .hero-content p,
-            .hero-content a {
+            .hero-content h1 {
+                grid-area: heading;
                 max-width: 100%;
+                margin: 0;
+                font-size: clamp(21px, 6vw, 28px);
+                line-height: 1.15;
+                text-align: left;
+            }
+
+            .hero-content p {
+                grid-area: copy;
+                max-width: 100%;
+                margin: 0;
+                font-size: 12px;
+                line-height: 1.5;
+                text-align: left;
+            }
+
+            .hero-content > a:first-of-type,
+            .hero-content > a.secondary {
+                display: block;
+                justify-self: center;
+                width: min(100%, 230px);
+                margin: 4px 0 0;
+                padding: 11px 16px;
                 text-align: center;
+            }
+
+            .hero-content > a:first-of-type {
+                grid-area: primary;
+            }
+
+            .hero-content > a.secondary {
+                grid-area: secondary;
             }
 
             .home-glass {
@@ -285,11 +324,6 @@
         }
 
         @media (max-width: 450px) {
-            .hero-content img {
-                width: min(75%, 240px);
-                margin: 0 0 16px auto;
-            }
-
             .collection-grid {
                 grid-template-columns: 1fr;
             }

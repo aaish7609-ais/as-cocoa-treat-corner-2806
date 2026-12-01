@@ -7,7 +7,7 @@
 
     <title>AS Cocoa Treat Corner | Made with Passion</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=2">
 
     <style>
         .home-page {
@@ -240,8 +240,34 @@
                 padding: 75px 5%;
             }
 
+            .home-hero {
+                min-height: auto;
+                padding: 125px 5% 55px !important;
+            }
+
             .hero-content {
                 padding: 30px 20px;
+                min-height: 0;
+                text-align: center;
+            }
+
+            .hero-content img {
+                position: relative;
+                top: auto;
+                right: auto;
+                left: auto;
+                width: min(100%, 300px);
+                height: auto;
+                max-height: 260px;
+                margin: 0 auto 16px;
+                transform: none !important;
+            }
+
+            .hero-content h1,
+            .hero-content p,
+            .hero-content a {
+                max-width: 100%;
+                text-align: center;
             }
 
             .home-glass {

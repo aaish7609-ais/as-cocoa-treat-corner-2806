@@ -497,9 +497,9 @@ body {
 
     body {
         background-image: url("phone.bg.jpeg");
-        background-position: center top;
-        background-size: cover;
-        background-attachment: scroll;
+        background-position: center;
+        background-size: contain;
+        background-attachment: fixed;
         background-repeat: no-repeat;
     }
 

@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AS Cocoa Treat Corner | Made with Passion</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .home-page {
+            overflow: hidden;
+            color: var(--dark-chocolate);
+        }
+
+        .home-page section {
+            padding: 100px 7%;
+            scroll-margin-top: 90px;
+        }
+
+        .home-glass {
+            max-width: 1050px;
+            margin: auto;
+            padding: 45px;
+            border-radius: 28px;
+            background: rgba(255, 252, 250, 0.70);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 15px 40px rgba(53, 21, 17, 0.12);
+        }
+
+        .home-heading {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 45px;
+        }
+
+        .home-heading span {
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #8b5147;
+        }
+
+        .home-heading h2 {
+            margin: 15px 0;
+            font-size: clamp(32px, 5vw, 52px);
+            color: var(--dark-chocolate);
+        }
+
+        .home-heading p {
+            color: #60443e;
+            line-height: 1.9;
+        }
+
+        .home-hero {
+            min-height: 100vh;
+            padding: 150px 7% 90px !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 45px;
+            border-radius: 30px;
+            background: rgba(255, 252, 250, 0.66);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(9px);
+            -webkit-backdrop-filter: blur(9px);
+            box-shadow: 0 18px 50px rgba(53, 21, 17, 0.16);
+        }
+
+        .hero-content img {
+            display: block;
+            width: min(100%, 520px);
+            max-height: 350px;
+            object-fit: contain;
+            margin: 0 auto 20px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(35px, 6vw, 65px);
+            color: var(--dark-chocolate);
+            margin-bottom: 15px;
+        }
+
+        .hero-content p {
+            color: #60443e;
+            line-height: 1.9;
+            font-size: 17px;
+        }
+
+        .home-button {
+            display: inline-block;
+            margin: 25px 8px 0;
+            padding: 14px 30px;
+            border-radius: 30px;
+            background: var(--dark-chocolate);
+            color: white;
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+
+        .home-button:hover {
+            background: #704037;
+            transform: translateY(-4px);
+        }
+
+        .home-button.secondary {
+            background: rgba(255, 255, 255, 0.7);
+            color: var(--dark-chocolate);
+            border: 1px solid rgba(53, 21, 17, 0.25);
+        }
+
+        .home-button.secondary:hover {
+            background: white;
+        }
+
+        .home-text {
+            color: #51332e;
+            font-size: 17px;
+            line-height: 2;
+            text-align: center;
+        }
+
+        .home-character-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .home-character-card {
+            padding: 28px;
+            text-align: center;
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+
+        .home-character-card h3 {
+            color: var(--dark-chocolate);
+            margin-bottom: 10px;
+        }
+
+        .home-character-card p {
+            color: #60443e;
+            line-height: 1.8;
+        }
+
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .collection-card {
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 23px;
+            background: rgba(255, 252, 250, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(53, 21, 17, 0.11);
+            transition: 0.3s ease;
+        }
+
+        .collection-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .collection-card .collection-icon {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .collection-card h3 {
+            color: var(--dark-chocolate);
+            margin-bottom: 10px;
+            font-size: 21px;
+        }
+
+        .collection-card p {
+            color: #60443e;
+            line-height: 1.7;
+            margin-bottom: 17px;
+        }
+
+        .collection-card a {
+            color: #713c32;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .home-feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        /* TRANSPARENT CHOCOLATE GLASS CARDS */
+        .home-feature {
+            padding: 32px;
+            border-radius: 24px;
+            background: rgba(75, 35, 27, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .home-feature h3 {
+            color: var(--dark-chocolate);
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .home-feature p {
+            color: #60443e;
+            line-height: 1.8;
+        }
+
+        .home-contact {
+            text-align: center;
+        }
+
+        .home-contact p {
+            color: #60443e;
+            line-height: 1.9;
+        }
+
+        @media (max-width: 750px) {
+            .home-page section {
+                padding: 75px 5%;
+            }
+
+            .hero-content {
+                padding: 30px 20px;
+            }
+
+            .home-glass {
+                padding: 28px 20px;
+            }
+
+            .collection-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .home-character-grid,
+            .home-feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 450px) {
+            .collection-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="home-page">
+
+        <!-- NAVIGATION -->
+        <nav class="navbar">
+
+            <div class="logo">
+                AS Cocoa Treat Corner
+                <span>♡ Made with passion, made for you</span>
+            </div>
+
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="story.html">About</a>
+                <a href="story.html">Our Story</a>
+                <a href="chocoshop.html">Our Shop</a>
+                <a href="chocolates.html">Chocolates</a>
+                <a href="offers.html">Offers</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+        </nav>
+
+        <!-- HERO -->
+        <section class="home-hero" id="home">
+
+            <div class="hero-content">
+
+                <img src="Coco and Lumi.png" alt="Coco and Lumi">
+
+                <h1>Welcome to Our Chocolate World ♡</h1>
+
+                <p>
+                    A little corner filled with handcrafted chocolates,
+                    delightful creations and lots of sweetness.
+                    Discover something special at AS Cocoa Treat Corner.
+                </p>
+
+                <a href="#shop" class="home-button">
+                    Step Inside
+                </a>
+
+                <a href="chocolates.html" class="home-button secondary">
+                    Explore Chocolates
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about">
+
+            <div class="home-glass">
+
+                <div class="home-heading">
+                    <span>A little introduction</span>
+                    <h2>More Than Just Chocolate</h2>
+                </div>
+
+                <p class="home-text">
+                    Welcome to AS Cocoa Treat Corner, where every chocolate
+                    is made with care, creativity and passion.
+
+                    From simple chocolate cravings to special celebrations,
+                    we believe every little moment deserves a touch of sweetness.
+                </p>
+
+                <div style="text-align:center;">
+                    <a href="story.html" class="home-button">
+                        Discover More
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- OUR STORY -->
+        <section id="story">
+
+            <div class="home-glass">
+
+                <div class="home-heading">
+                    <span>Behind every sweet creation</span>
+                    <h2>Our Little Story</h2>
+                </div>
+
+                <p class="home-text">
+                    Every beautiful creation begins with a little idea
+                    and a lot of love.
+
+                    AS Cocoa Treat Corner is built around the joy of making
+                    chocolates that bring smiles, create memories and make
+                    ordinary moments feel special.
+                </p>
+
+                <div style="text-align:center;">
+                    <a href="story.html" class="home-button">
+                        Read Our Story
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- COCO AND LUMI -->
+        <section id="characters">
+
+            <div class="home-glass">
+
+                <div class="home-heading">
+                    <span>Your little helpers</span>
+                    <h2>Meet Coco & Lumi</h2>
+
+                    <p>
+                        Two little companions who bring a little extra
+                        magic to our chocolate world.
+                    </p>
+                </div>
+
+                <div class="home-character-grid">
+
+                    <article class="home-character-card">
+                        <h3>🍫 Coco</h3>
+                        <p>
+                            Curious, cheerful and always ready to explore
+                            the sweetest creations.
+                        </p>
+                    </article>
+
+                    <article class="home-character-card">
+                        <h3>✨ Lumi</h3>
+                        <p>
+                            Gentle, thoughtful and always bringing
+                            a little sparkle to the journey.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SHOP -->
+        <section id="shop">
+
+            <div class="home-heading">
+                <span>Explore our collections</span>
+                <h2>A Chocolate for Every Craving</h2>
+
+                <p>
+                    Discover our handcrafted collections and find
+                    your favourite chocolate.
+                </p>
+            </div>
+
+            <div class="collection-grid">
+
+                <article class="collection-card">
+                    <div class="collection-icon">🤍</div>
+                    <h3>White Chocolates</h3>
+                    <p>11 delightful pieces in different shapes.</p>
+                    <a href="chocolates.html">Explore Collection →</a>
+                </article>
+
+                <article class="collection-card">
+                    <div class="collection-icon">🍫</div>
+                    <h3>Dark Chocolates</h3>
+                    <p>11 handcrafted pieces for dark chocolate lovers.</p>
+                    <a href="chocolates.html">Explore Collection →</a>
+                </article>
+
+                <article class="collection-card">
+                    <div class="collection-icon">🌰</div>
+                    <h3>Kunafa Chocolates</h3>
+                    <p>Mini bars and animal-shaped creations in dark and white.</p>
+                    <a href="chocolates.html">Explore Collection →</a>
+                </article>
+
+                <article class="collection-card">
+                    <div class="collection-icon">🍯</div>
+                    <h3>Caramel Chocolates</h3>
+                    <p>Six sweet creations in dark and white chocolate.</p>
+                    <a href="chocolates.html">Explore Collection →</a>
+                </article>
+
+                <article class="collection-card">
+                    <div class="collection-icon">🥜</div>
+                    <h3>Hazelnut Chocolates</h3>
+                    <p>Six delicious creations in dark and white chocolate.</p>
+                    <a href="chocolates.html">Explore Collection →</a>
+                </article>
+
+                <article class="collection-card">
+                    <div class="collection-icon">🎨</div>
+                    <h3>Customisation</h3>
+                    <p>Dark chocolate creations with a personal touch.</p>
+                    <a href="customisation.html">Explore Customisation →</a>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- SPECIAL CREATIONS -->
+        <section id="special">
+
+            <div class="home-glass">
+
+                <div class="home-heading">
+                    <span>Made for special moments</span>
+                    <h2>Something Extra Special</h2>
+
+                    <p>
+                        Explore creations that make celebrations,
+                        surprises and thoughtful gifts even sweeter.
+                    </p>
+                </div>
+
+                <div class="home-feature-grid">
+
+                    <article class="home-feature">
+                        <h3>Surprise Crack Sphere</h3>
+                        <p>A fun chocolate surprise waiting to be discovered.</p>
+                    </article>
+
+                    <article class="home-feature">
+                        <h3>Premium Chocolates</h3>
+                        <p>Special chocolate creations for memorable moments.</p>
+                    </article>
+
+                    <article class="home-feature">
+                        <h3>Stick Chocolates</h3>
+                        <p>A delightful chocolate treat in a fun form.</p>
+                    </article>
+
+                    <article class="home-feature">
+                        <h3>Premium Gift Boxes</h3>
+                        <p>Chocolate gifts made to make someone smile.</p>
+                    </article>
+
+                </div>
+
+                <div style="text-align:center;">
+                    <a href="SpecialCreations.html" class="home-button">
+                        Explore Special Creations
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- OFFERS -->
+        <section id="offers">
+
+            <div class="home-glass">
+
+                <div class="home-heading">
+                    <span>A little extra happiness</span>
+                    <h2>Sweet Offers & Surprises</h2>
+                </div>
+
+                <p class="home-text">
+                    Celebrations, festivals, birthdays or just because —
+                    there is always a reason to share something sweet.
+
+                    Discover our occasion-based offers and special surprises.
+                </p>
+
+                <div style="text-align:center;">
+                    <a href="offers.html" class="home-button">
+                        Discover Offers
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- HOW TO ORDER -->
+        <section id="order">
+
+            <div class="home-glass">
+
+                <div class="home-heading">
+                    <span>Your chocolate journey</span>
+                    <h2>How to Order</h2>
+                </div>
+
+                <div class="home-feature-grid">
+
+                    <article class="home-feature">
+                        <h3>01. Explore</h3>
+                        <p>
+                            Browse our chocolate collections and
+                            special creations.
+                        </p>
+                    </article>
+
+                    <article class="home-feature">
+                        <h3>02. Choose</h3>
+                        <p>
+                            Select your favourite chocolates
+                            and quantities.
+                        </p>
+                    </article>
+
+                    <article class="home-feature">
+                        <h3>03. Contact Us</h3>
+                        <p>
+                            Send us your order through WhatsApp
+                            or Instagram.
+                        </p>
+                    </article>
+
+                    <article class="home-feature">
+                        <h3>04. Enjoy</h3>
+                        <p>
+                            Arrange your order and delivery details
+                            with us, then enjoy your chocolates!
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact">
+
+            <div class="home-glass home-contact">
+
+                <div class="home-heading">
+                    <span>Let's make something sweet</span>
+                    <h2>We'd Love to Hear From You</h2>
+                </div>
+
+                <p>
+                    Have a question, a custom idea or a chocolate craving?
+                    Get in touch with us.
+                </p>
+
+                <a href="contact.html" class="home-button">
+                    Contact Us
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <p>AS Cocoa Treat Corner</p>
+
+            <span>Made with passion, made for you ♡</span>
+
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

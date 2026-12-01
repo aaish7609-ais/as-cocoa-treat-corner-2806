@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AS Cocoa Treat Corner — Customisation</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .custom-page {
+            min-height: 100vh;
+            padding: 145px 7% 80px;
+            text-align: center;
+        }
+
+        .custom-page h1 {
+            color: var(--cream);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin: 15px 0;
+        }
+
+        .custom-intro {
+            max-width: 700px;
+            margin: 0 auto 55px;
+            color: var(--cream);
+            line-height: 1.9;
+        }
+
+        .custom-grid {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .custom-card {
+            padding: 20px;
+            border-radius: 22px;
+            background: rgba(125, 88, 66, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 8px 30px rgba(35, 12, 8, 0.15);
+            transition: 0.35s;
+        }
+
+        .custom-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 250, 247, 0.29);
+        }
+
+        .custom-card img {
+            width: 100%;
+            height: 210px;
+            object-fit: contain;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+
+        .custom-card h2 {
+            color: var(--cream);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .custom-card p {
+            color: var(--cream);
+            line-height: 1.7;
+        }
+
+        .custom-message {
+            max-width: 750px;
+            margin: 60px auto 0;
+            padding: 30px;
+            border-radius: 22px;
+            background: rgba(184, 116, 76, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(14px);
+            color: var(--cream);
+            line-height: 1.9;
+        }
+
+        .custom-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 13px 25px;
+            border-radius: 30px;
+            background: rgba(53, 21, 17, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: var(--cream);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .custom-button:hover {
+            transform: translateY(-3px);
+            background: rgba(53, 21, 17, 0.95);
+        }
+
+        @media (max-width: 600px) {
+            .custom-page {
+                padding: 125px 5% 55px;
+            }
+
+            .custom-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 13px;
+            }
+
+            .custom-card {
+                padding: 12px;
+            }
+
+            .custom-card img {
+                height: 140px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            AS Cocoa Treat Corner
+            <span>♡ Made with passion, made for you ♡</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="story.html">About</a>
+            <a href="chocoshop.html">Bakery</a>
+            <a href="story.html">Our Story</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+    </nav>
+
+
+    <!-- CUSTOMISATION PAGE -->
+
+    <main class="custom-page">
+
+        <p class="bakery-label">MADE JUST FOR YOU</p>
+
+        <h1>Personalised Chocolates</h1>
+
+        <p class="custom-intro">
+            Some moments deserve something a little more personal.
+
+            Explore our dark chocolate customisation collection
+            and make your celebrations sweeter with a special creation.
+        </p>
+
+
+        <!-- FOUR CUSTOM CHOCOLATES -->
+
+        <section class="custom-grid">
+
+            <article class="custom-card">
+
+                <img src="personalized-chocolate-01.jpeg"
+                    alt="Custom Dark Chocolate 1">
+
+                <h2>Custom Creation 01</h2>
+
+                <p>
+                    A handcrafted dark chocolate creation.
+                </p>
+
+            </article>
+
+
+            <article class="custom-card">
+
+                <img src="personalized-chocolate-02.jpeg"
+                    alt="Custom Dark Chocolate 2">
+
+                <h2>Custom Creation 02</h2>
+
+                <p>
+                    A special chocolate made with care.
+                </p>
+
+            </article>
+
+
+            <article class="custom-card">
+
+                <img src="personalized-chocolate-03.jpeg"
+                    alt="Custom Dark Chocolate 3">
+
+                <h2>Custom Creation 03</h2>
+
+                <p>
+                    A little personalised sweetness.
+                </p>
+
+            </article>
+
+
+            <article class="custom-card">
+
+                <img src="personalized-chocolate-04.jpeg"
+                    alt="Custom Dark Chocolate 4">
+
+                <h2>Custom Creation 04</h2>
+
+                <p>
+                    A chocolate creation for your special moments.
+                </p>
+
+            </article>
+
+        </section>
+
+
+        <!-- CUSTOM ORDER MESSAGE -->
+
+        <section class="custom-message">
+
+            <h2>Your Idea, Our Chocolate Magic ♡</h2>
+
+            <p>
+                Have a particular design or celebration in mind?
+
+                Contact us to discuss your custom chocolate order.
+                We'll help you create something memorable.
+            </p>
+
+            <a href="contact.html" class="custom-button">
+                Contact Us
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <p>AS Cocoa Treat Corner</p>
+
+        <p>Made with passion, made for you ♡</p>
+
+    </footer>
+
+</body>
+
+</html>

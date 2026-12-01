@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Special Offers | AS Cocoa Treat Corner</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .offers-page {
+            min-height: 100vh;
+            padding: 150px 7% 80px;
+            color: var(--dark-chocolate);
+        }
+
+        .offers-heading {
+            max-width: 850px;
+            margin: 0 auto 55px;
+            text-align: center;
+        }
+
+        .offers-heading .eyebrow {
+            color: #8b5147;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+
+        .offers-heading h1 {
+            margin: 15px 0;
+            font-size: clamp(36px, 6vw, 65px);
+            color: var(--dark-chocolate);
+        }
+
+        .offers-heading p {
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.9;
+            color: #51332e;
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 25px;
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        .offer-card {
+            padding: 35px;
+            border-radius: 25px;
+            background: rgba(255, 252, 250, 0.68);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 12px 35px rgba(53, 21, 17, 0.12);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 18px 40px rgba(53, 21, 17, 0.18);
+        }
+
+        .offer-icon {
+            font-size: 38px;
+            margin-bottom: 18px;
+        }
+
+        .offer-card h2 {
+            color: var(--dark-chocolate);
+            font-size: 25px;
+            margin-bottom: 13px;
+        }
+
+        .offer-card p {
+            color: #60443e;
+            line-height: 1.8;
+        }
+
+        .offer-note {
+            max-width: 850px;
+            margin: 55px auto 0;
+            padding: 35px;
+            text-align: center;
+            border-radius: 25px;
+            background: rgba(255, 252, 250, 0.72);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+
+        .offer-note h2 {
+            color: var(--dark-chocolate);
+            margin-bottom: 12px;
+        }
+
+        .offer-note p {
+            color: #60443e;
+            line-height: 1.8;
+        }
+
+        .offer-button {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 13px 28px;
+            border-radius: 30px;
+            background: var(--dark-chocolate);
+            color: white;
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+
+        .offer-button:hover {
+            background: #704037;
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 700px) {
+            .offers-page {
+                padding: 125px 5% 60px;
+            }
+
+            .offers-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .offer-card {
+                padding: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+
+        <div class="logo">
+            AS Cocoa Treat Corner
+            <span>♡ Made with passion, made for you</span>
+        </div>
+
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="story.html">About</a>
+            <a href="chocoshop.html">Bakery</a>
+            <a href="chocolates.html">Chocolates</a>
+            <a href="SpecialCreations.html">Special Creations</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+    </nav>
+
+    <main class="offers-page">
+
+        <header class="offers-heading">
+            <span class="eyebrow">A little sweetness, a little surprise</span>
+
+            <h1>Special Offers ♡</h1>
+
+            <p>
+                Every celebration deserves something sweet.
+                Explore special offers and delightful chocolate surprises
+                from AS Cocoa Treat Corner.
+            </p>
+        </header>
+
+        <!-- OCCASION OFFERS -->
+        <section class="offers-grid">
+
+            <article class="offer-card">
+                <div class="offer-icon">❤️</div>
+                <h2>Valentine's Week</h2>
+                <p>
+                    Make every moment sweeter with handcrafted chocolates
+                    for someone special.
+                </p>
+            </article>
+
+            <article class="offer-card">
+                <div class="offer-icon">🪔</div>
+                <h2>Festive Celebrations</h2>
+                <p>
+                    Celebrate Diwali and other special occasions with
+                    chocolate treats and festive surprises.
+                </p>
+            </article>
+
+            <article class="offer-card">
+                <div class="offer-icon">🎂</div>
+                <h2>Birthday Specials</h2>
+                <p>
+                    Add a little chocolate happiness to birthdays,
+                    parties and unforgettable moments.
+                </p>
+            </article>
+
+            <article class="offer-card">
+                <div class="offer-icon">💍</div>
+                <h2>Anniversary Surprises</h2>
+                <p>
+                    Celebrate love and togetherness with sweet treats
+                    made for beautiful memories.
+                </p>
+            </article>
+
+            <article class="offer-card">
+                <div class="offer-icon">🍫</div>
+                <h2>Chocolate Collections</h2>
+                <p>
+                    Keep an eye out for special deals across our
+                    white, dark, caramel, hazelnut and kunafa collections.
+                </p>
+            </article>
+
+            <article class="offer-card">
+                <div class="offer-icon">✨</div>
+                <h2>Surprise Offers</h2>
+                <p>
+                    Sometimes, a little surprise makes an ordinary day
+                    extraordinary. Look out for our special announcements.
+                </p>
+            </article>
+
+        </section>
+
+        <!-- CUSTOMER DISCOUNT NOTE -->
+        <section class="offer-note">
+
+            <h2>A Special Treat Just for You ♡</h2>
+
+            <p>
+                Have a special occasion or placing an order?
+                Get in touch with us to ask about current offers
+                and available discounts.
+            </p>
+
+            <a href="contact.html" class="offer-button">
+                Enquire About Offers
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>AS Cocoa Treat Corner</p>
+        <span>Made with passion, made for you ♡</span>
+    </footer>
+
+</body>
+</html>

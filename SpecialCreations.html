@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AS Cocoa Treat Corner — Special Creations</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .special-page {
+            min-height: 100vh;
+            padding: 145px 7% 80px;
+            text-align: center;
+        }
+
+        .special-page h1 {
+            color: var(--cream);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin: 15px 0;
+        }
+
+        .special-intro {
+            max-width: 700px;
+            margin: 0 auto 55px;
+            color: var(--cream);
+            line-height: 1.9;
+        }
+
+        .special-grid {
+            max-width: 1150px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .special-card {
+            min-height: 290px;
+            padding: 35px 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 24px;
+            background: rgba(255, 250, 247, 0.20);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 8px 30px rgba(35, 12, 8, 0.15);
+            transition: 0.35s;
+        }
+
+        .special-card:hover {
+            transform: translateY(-9px);
+            background: rgba(255, 250, 247, 0.29);
+        }
+
+        .special-image {
+            width: 100%;
+            max-width: 250px;
+            height: 200px;
+            object-fit: contain;
+            margin-bottom: 22px;
+            border-radius: 15px;
+        }
+
+        .special-card h2 {
+            color: var(--cream);
+            font-size: 1.45rem;
+            margin-bottom: 14px;
+        }
+
+        .special-card p {
+            color: var(--cream);
+            line-height: 1.8;
+        }
+
+        .special-note {
+            max-width: 750px;
+            margin: 65px auto 0;
+            padding: 30px;
+            border-radius: 22px;
+            background: rgba(255, 250, 247, 0.20);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            color: var(--cream);
+            line-height: 1.9;
+        }
+
+        .special-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 13px 25px;
+            border-radius: 30px;
+            background: rgba(53, 21, 17, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: var(--cream);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .special-button:hover {
+            transform: translateY(-3px);
+            background: rgba(53, 21, 17, 0.95);
+        }
+
+        @media (max-width: 600px) {
+            .special-page {
+                padding: 125px 5% 55px;
+            }
+
+            .special-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .special-card {
+                min-height: 240px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            AS Cocoa Treat Corner
+            <span>♡ Made with passion, made for you ♡</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="story.html">About</a>
+            <a href="chocoshop.html">Bakery</a>
+            <a href="story.html">Our Story</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+    </nav>
+
+
+    <!-- SPECIAL CREATIONS -->
+
+    <main class="special-page">
+
+        <p class="bakery-label">SOMETHING EXTRA SPECIAL</p>
+
+        <h1>Our Special Creations</h1>
+
+        <p class="special-intro">
+            Some occasions deserve something extraordinary.
+
+            Explore our special chocolate creations, thoughtfully
+            made to bring surprises, sweetness and happiness
+            to your celebrations.
+        </p>
+
+
+        <!-- FOUR SPECIAL CATEGORIES -->
+
+        <section class="special-grid">
+
+
+            <!-- SURPRISE CRACK SPHERE -->
+
+            <article class="special-card">
+
+                <img src="surprise-crack-sphere-01.jpeg"
+                    alt="Premium Chocolates"
+                    class="special-image">
+
+                <h2>Surprise Crack Sphere</h2>
+
+                <p>
+                   Starting at 799 only
+               </p>
+                <a href="special-gallery.html?category=sphere"
+                    class="special-button">
+                    Explore
+                </a>
+
+            </article>
+
+
+            <!-- PREMIUM CHOCOLATES -->
+
+            <article class="special-card">
+
+                <img src="premium-chocolate-01.jpeg"
+                    alt="Premium Chocolates"
+                    class="special-image">
+
+                <h2>Premium Chocolates</h2>
+
+                <p>
+                   Starting at 399 only
+                </p>
+
+                
+                <a href="special-gallery.html?category=premium" 
+                    class="special-button">
+                    Explore
+                </a>
+
+            </article>
+
+
+            <!-- STICK CHOCOLATES -->
+
+            <article class="special-card">
+
+                <img src="stick-chocolate-01.jpeg"
+                    alt="Stick Chocolates"
+                    class="special-image">
+
+                <h2>Stick Chocolates</h2>
+
+                <p>
+                   Starting at 249 only
+                </p>
+                <a href="special-gallery.html?category=sticks" 
+                    class="special-button">
+                    Explore
+                </a>
+                
+            </article>
+
+
+            <!-- PREMIUM GIFT BOXES -->
+
+            <article class="special-card">
+
+                <img src="premium-gift-box-01.jpeg"
+                    alt="Premium Gift Boxes"
+                    class="special-image">
+
+                <h2>Premium Gift Boxes</h2>
+
+                <p>
+                    Starting at 499 only
+                </p>
+                <a href="special-gallery.html?category=boxes" 
+                    class="special-button">
+                    Explore
+                </a>
+
+            </article>
+            
+
+        </section>
+
+
+        <!-- SPECIAL MESSAGE -->
+
+        <section class="special-note">
+
+            <h2>Make Every Occasion Sweeter ♡</h2>
+
+            <p>
+                Whether it's a birthday, anniversary, festival
+                or a surprise for someone special, our creations
+                are here to make the moment more memorable.
+            </p>
+
+            <a href="contact.html" class="special-button">
+                Contact Us for Orders
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <p>AS Cocoa Treat Corner</p>
+
+        <p>Made with passion, made for you ♡</p>
+
+    </footer>
+
+</body>
+
+</html>

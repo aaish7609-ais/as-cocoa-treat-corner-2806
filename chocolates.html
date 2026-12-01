@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AS Cocoa Treat Corner — Our Chocolates</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* CHOCOLATE COLLECTION PAGE */
+
+        .chocolates-page {
+            min-height: 100vh;
+            padding: 150px 7% 80px;
+            text-align: center;
+        }
+
+        .chocolates-page h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin: 15px 0;
+            color: var(--cream);
+        }
+
+        .chocolates-intro {
+            max-width: 650px;
+            margin: 0 auto 45px;
+            line-height: 1.8;
+            color: var(--cream);
+        }
+
+        .collection-navigation {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 65px;
+        }
+
+        .collection-navigation a {
+            text-decoration: none;
+            color: var(--cream);
+            padding: 11px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 30px;
+            background: rgba(53, 21, 17, 0.45);
+            backdrop-filter: blur(10px);
+            transition: 0.3s;
+        }
+
+        .collection-navigation a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .chocolate-collection {
+            margin: 75px auto;
+            max-width: 1250px;
+            scroll-margin-top: 110px;
+        }
+
+        .chocolate-collection h2 {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+            color: var(--cream);
+        }
+
+        .collection-description {
+            margin-bottom: 30px;
+            color: var(--cream);
+        }
+
+        .chocolate-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 25px;
+        }
+
+        .chocolate-card {
+            padding: 18px;
+            border-radius: 20px;
+            background: rgba(255, 250, 247, 0.20);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 8px 30px rgba(35, 12, 8, 0.16);
+            transition: transform 0.35s, background 0.35s;
+        }
+
+        .chocolate-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 250, 247, 0.29);
+        }
+
+        .chocolate-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: contain;
+            border-radius: 14px;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .chocolate-card h3 {
+            color: var(--cream);
+            font-size: 1.1rem;
+            margin-bottom: 7px;
+        }
+
+        .chocolate-card p {
+            color: var(--cream);
+            font-size: 0.95rem;
+        }
+
+        .chocolate-subgroup {
+            margin: 35px 0;
+        }
+
+        .chocolate-subgroup h3 {
+            color: var(--cream);
+            font-size: 1.35rem;
+            margin-bottom: 22px;
+        }
+
+        .collection-note {
+            margin: 55px auto 0;
+            padding: 25px;
+            max-width: 700px;
+            border-radius: 20px;
+            background: rgba(255, 250, 247, 0.20);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: var(--cream);
+            line-height: 1.8;
+        }
+
+        /* SHOPPING CONTROLS */
+
+        .shop-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 7px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 25px;
+            background: rgba(75, 35, 27, 0.25);
+        }
+
+        .quantity-control button {
+            border: none;
+            background: transparent;
+            color: var(--cream);
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .quantity-control input {
+            min-width: 18px;
+            width: 52px;
+            padding: 2px 0;
+            border: 0;
+            background: transparent;
+            color: var(--cream);
+            text-align: center;
+            font: inherit;
+        }
+
+        .quantity-control input:focus {
+            outline: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 4px;
+        }
+
+        .add-to-box {
+            padding: 10px 17px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 25px;
+            background: rgba(75, 35, 27, 0.65);
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .add-to-box:hover {
+            background: rgba(75, 35, 27, 0.9);
+            transform: translateY(-2px);
+        }
+
+        .box-message {
+            position: fixed;
+            bottom: 90px;
+            right: 25px;
+            padding: 13px 20px;
+            border-radius: 15px;
+            background: #351511;
+            color: white;
+            z-index: 10002;
+            display: none;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* MY CHOCOLATE BOX CART */
+
+        .cart-toggle {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            z-index: 10000;
+            padding: 15px 23px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 35px;
+            background: #351511;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+        }
+
+        .cart-panel {
+            display: none;
+            position: fixed;
+            right: 25px;
+            bottom: 90px;
+            width: 390px;
+            max-width: calc(100vw - 30px);
+            max-height: 70vh;
+            overflow-y: auto;
+            z-index: 10001;
+            padding: 20px;
+            border-radius: 22px;
+            background: rgba(53, 21, 17, 0.96);
+            border: 1px solid rgba(255,255,255,0.25);
+            color: white;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.35);
+            backdrop-filter: blur(15px);
+        }
+
+        .cart-panel.is-open {
+            display: block;
+        }
+
+        .cart-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 14px;
+            margin-bottom: 15px;
+        }
+
+        .cart-header h3 {
+            color: white;
+            margin: 0;
+        }
+
+        .cart-close {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .cart-item img {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.08);
+        }
+
+        .cart-item-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cart-item-name {
+            font-size: 13px;
+            margin-bottom: 5px;
+            color: white;
+        }
+
+        .cart-item-price {
+            font-size: 13px;
+            color: #f2d6bd;
+        }
+
+        .cart-quantity {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: 7px;
+        }
+
+        .cart-quantity button {
+            width: 25px;
+            height: 25px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+        }
+
+        .cart-remove {
+            background: transparent;
+            border: none;
+            color: #ffb6a8;
+            cursor: pointer;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 18px;
+            margin-top: 10px;
+            border-top: 1px solid rgba(255,255,255,0.25);
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 25px 5px;
+            color: white;
+        }
+
+        @media (max-width: 600px) {
+            .cart-toggle {
+                right: 15px;
+                bottom: 15px;
+            }
+
+            .box-message {
+                right: 15px;
+                bottom: 80px;
+            }
+
+            .cart-panel {
+                right: 15px;
+                bottom: 80px;
+                max-height: 65vh;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .chocolates-page {
+                padding: 125px 5% 55px;
+            }
+
+            .chocolate-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 13px;
+            }
+
+            .chocolate-card {
+                padding: 10px;
+            }
+
+            .chocolate-card img {
+                height: 130px;
+            }
+
+            .chocolate-card h3 {
+                font-size: 0.95rem;
+            }
+
+            .collection-navigation a {
+                padding: 9px 13px;
+                font-size: 0.85rem;
+            }
+
+            .add-to-box {
+                font-size: 0.8rem;
+                padding: 9px 12px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            AS Cocoa Treat Corner
+            <span>♡ Made with passion, made for you ♡</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="story.html">About</a>
+            <a href="chocoshop.html">Bakery</a>
+            <a href="story.html">Our Story</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+    </nav>
+
+    <main class="chocolates-page">
+
+        <p class="bakery-label">HANDCRAFTED WITH LOVE</p>
+
+        <h1>Our Chocolate Collection</h1>
+
+        <p class="chocolates-intro">
+            Every chocolate has its own little story.
+            Explore our handcrafted collection, made with passion
+            and created to make your moments sweeter.
+        </p>
+
+        <!-- COLLECTION NAVIGATION -->
+
+        <div class="collection-navigation">
+            <a href="#white">White Chocolate</a>
+            <a href="#dark">Dark Chocolate</a>
+            <a href="#kunafa">Kunafa</a>
+            <a href="#caramel">Caramel</a>
+            <a href="#hazelnut">Hazelnut</a>
+            <a href="#customisation">Customisation</a>
+        </div>
+
+        <!-- WHITE CHOCOLATES -->
+
+        <section class="chocolate-collection" id="white">
+
+            <h2>White Chocolates</h2>
+
+            <p class="collection-description">
+                A creamy and delightful collection of white chocolates.
+            </p>
+
+            <div class="chocolate-subgroup">
+
+                <h3>Small Bars</h3>
+
+                <div class="chocolate-grid">
+
+                    <article class="chocolate-card">
+                        <img src="white-small-bar-01.jpeg" alt="White Chocolate Small Bar 1">
+                        <h3>10.rs only</h3>
+                    </article>
+
+                    <article class="chocolate-card">
+                        <img src="white-small-bar-02.jpeg" alt="White Chocolate Small Bar 2">
+                        <h3>10.rs only</h3>
+                    </article>
+
+                    <article class="chocolate-card">
+                        <img src="white-small-bar-03.jpeg" alt="White Chocolate Small Bar 3">
+                        <h3>10.rs only</h3>
+                    </article>
+
+                </div>
+            </div>
+
+            <div class="chocolate-subgroup">
+
+                <h3>Other Shapes</h3>
+
+                <div class="chocolate-grid">
+
+                    <article class="chocolate-card">
+                        <img src="white-shape-01.jpeg" alt="White Chocolate Shape 1">
+                        <h3>5.rs only</h3>
+                    </article>
+
+                    <article class="chocolate-card">
+                        <img src="white-shape-02.jpeg" alt="White Chocolate Shape 2">
+                        <h3>5.rs only</h3>
+                    </article>
+
+                    <article class="chocolate-card">
+                        <img src="white-shape-03.jpeg" alt="White Chocolate Shape 3">
+                        <h3>5.rs only</h3>
+                    </article>
+
+                    <article class="chocolate-card">
+                        <img src="white-shape-04.jpeg" alt="White Chocolate Shape 4">
+                        <h3>5.rs only</h3>
+                    </article>
+
+                    <article class="chocolate-card">
+                        <img src="white-shape-05.jpeg" alt="White Chocolate Shape 5">
+                        <h3>5.rs only</h3>
+                    </article>
+
+                    <article class="chocolate-card">
+                        <img src="white-shape-06.jpeg" alt="White Chocolate Shape 6">
+                        <h3>5.rs only</h3>
+                    </article>
+
+                    <article class="chocolate-card">
+                        <img src="white-shape-07.jpeg" alt="White Chocolate Shape 7">
+                        <h3>5.rs only</h3>
+                    </article>
+
+                    <article class="chocolate-card">
+                        <img src="white-shape-08.jpeg" alt="White Chocolate Shape 8">
+                        <h3>5.rs only</h3>
+                    </article>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- DARK CHOCOLATES -->
+
+        <section class="chocolate-collection" id="dark">
+
+            <h2>Dark Chocolates</h2>
+
+            <p class="collection-description">
+                Rich, deep and delicious handcrafted dark chocolates.
+            </p>
+
+            <div class="chocolate-subgroup">
+
+                <h3>Small Bars</h3>
+
+                <div class="chocolate-grid">
+
+                    <article class="chocolate-card">
+                        <img src="dark-small-bar-01.jpeg" alt="Dark Chocolate Small Bar 1">
+                        <h3>10.rs only</h3>
+                    </article>
+
+                    <article class="chocolate-card">
+                        <img src="dark-small-bar-02.jpeg" alt="Dark Chocolate Small Bar 2">
+                        <h3>10.rs only</h3>
+                    </article>
+
+                    <article class="chocolate-card">
+                        <img src="dark-small-bar-03.jpeg" alt="Dark Chocolate Small Bar 3">
+                        <h3>10.rs only</h3>
+                    </article>
+
+                </div>
+            </div>
+
+            <div class="chocolate-subgroup">
+
+                <h3>Other Shapes</h3>
+
+                <div class="chocolate-grid">
+
+                    <article class="chocolate-card">
+                        <img src="dark-shape-01.jpeg" alt="Dark Chocolate Shape 1">
+                        <h3>5.rs only</h3>
+                    </article>
+
+                    <article class="chocolate-card">
+                        <img src="dark-shape-02.jpeg" alt="Dark Chocolate Shape 2">
+                        <h3>5.rs only</h3>
+                    </article>
+
+                    <article class="chocolate-card">
+                        <img src="dark-shape-03.jpeg" alt="Dark Chocolate Shape 3">
+                        <h3>5.rs only</h3>
+                    </article>
+
+                    <article class="chocolate-card">
+                        <img src="dark-shape-04.jpeg" alt="Dark Chocolate Shape 4">
+                        <h3>5.rs only</h3>
+                    </article>
+
+                    <article class="chocolate-card">
+                        <img src="dark-shape-05.jpeg" alt="Dark Chocolate Shape 5">
+                        <h3>5.rs only</h3>
+                    </article>
+
+                    <article class="chocolate-card">
+                        <img src="dark-shape-06.jpeg" alt="Dark Chocolate Shape 6">
+                        <h3>5.rs only</h3>
+                    </article>
+
+                    <article class="chocolate-card">
+                        <img src="dark-shape-07.jpeg" alt="Dark Chocolate Shape 7">
+                        <h3>5.rs only</h3>
+                    </article>
+
+                    <article class="chocolate-card">
+                        <img src="dark-shape-08.jpeg" alt="Dark Chocolate Shape 8">
+                        <h3>5.rs only</h3>
+                    </article>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- KUNAFA -->
+
+        <section class="chocolate-collection" id="kunafa">
+
+            <h2>Kunafa Chocolates</h2>
+
+            <p class="collection-description">
+                A special combination of chocolate and kunafa.
+            </p>
+
+            <div class="chocolate-subgroup">
+
+                <h3>Dark Kunafa</h3>
+
+                <div class="chocolate-grid">
+
+                    <article class="chocolate-card">
+                        <img src="kunafa-mini-bar-01.jpeg" alt="Dark Kunafa Chocolate 1">
+                        <h3>35.rs only</h3>
+                    </article>
+
+                    <article class="chocolate-card">
+                        <img src="kunafa-mini-bar-02.jpeg" alt="Dark Kunafa Chocolate 2">
+                        <h3>35.rs only</h3>
+                    </article>
+
+                    <article class="chocolate-card">
+                        <img src="kunafa-mini-bar-03.jpeg" alt="Dark Kunafa Chocolate 3">
+                        <h3>40.rs only</h3>
+                    </article>
+
+                    <article class="chocolate-card">
+                        <img src="kunafa-mini-bar-04.jpeg" alt="Dark Kunafa Chocolate 4">
+                        <h3>40.rs only</h3>
+                    </article>
+
+                </div>
+            </div>
+
+            <div class="chocolate-subgroup">
+
+                <h3>White Kunafa</h3>
+
+                <div class="chocolate-grid">
+
+                    <article class="chocolate-card">
+                        <img src="kunafa-mini-bar-05.jpeg" alt="White Kunafa Chocolate 1">
+                        <h3>35.rs only</h3>
+                    </article>
+
+                    <article class="chocolate-card">
+                        <img src="kunafa-mini-bar-06.jpeg" alt="White Kunafa Chocolate 2">
+                        <h3>35.rs only</h3>
+                    </article>
+
+                    <article class="chocolate-card">
+                        <img src="kunafa-mini-bar-07.jpeg" alt="White Kunafa Chocolate 3">
+                        <h3>35.rs only</h3>
+                    </article>
+
+                    <article class="chocolate-card">
+                        <img src="kunafa-mini-bar-08.jpeg" alt="White Kunafa Chocolate 4">
+                        <h3>35.rs only</h3>
+                    </article>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CARAMEL -->
+
+        <section class="chocolate-collection" id="caramel">
+
+            <h2>Caramel Chocolates</h2>
+
+            <p class="collection-description">
+                A sweet caramel collection for chocolate lovers.
+            </p>
+
+            <div class="chocolate-subgroup">
+
+                <h3>Dark Caramel</h3>
+
+                <div class="chocolate-grid">
+
+                    <article class="chocolate-card">
+                        <img src="caramel-dark-01.jpeg" alt="Dark Caramel Chocolate 1">
+                        <h3>20.rs only</h3>
+                    </article>
+
+                    <article class="chocolate-card">
+                        <img src="caramel-dark-02.jpeg" alt="Dark Caramel Chocolate 2">
+                        <h3>20.rs only</h3>
+                    </article>
+
+                </div>
+            </div>
+
+            <div class="chocolate-subgroup">
+
+                <h3>White Caramel</h3>
+
+                <div class="chocolate-grid">
+
+                    <article class="chocolate-card">
+                        <img src="caramel-white-01.jpeg" alt="White Caramel Chocolate 1">
+                        <h3>20.rs only</h3>
+                    </article>
+
+                    <article class="chocolate-card">
+                        <img src="caramel-white-02.jpeg" alt="White Caramel Chocolate 2">
+                        <h3>20.rs only</h3>
+                    </article>
+
+                    <article class="chocolate-card">
+                        <img src="caramel-white-03.jpeg" alt="White Caramel Chocolate 3">
+                        <h3>20.rs only</h3>
+                    </article>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- HAZELNUT -->
+
+        <section class="chocolate-collection" id="hazelnut">
+
+            <h2>Hazelnut Chocolates</h2>
+
+            <p class="collection-description">
+                Delicious hazelnut combinations in dark and white chocolate.
+            </p>
+
+            <div class="chocolate-subgroup">
+
+                <h3>Dark Hazelnut</h3>
+
+                <div class="chocolate-grid">
+
+                    <article class="chocolate-card">
+                        <img src="hazelnut-dark-01.jpeg" alt="Dark Hazelnut Chocolate 1">
+                        <h3>35.rs only</h3>
+                    </article>
+
+                    <article class="chocolate-card">
+                        <img src="hazelnut-dark-02.jpeg" alt="Dark Hazelnut Chocolate 2">
+                        <h3>35.rs only</h3>
+                    </article>
+
+                </div>
+            </div>
+
+            <div class="chocolate-subgroup">
+
+                <h3>White Hazelnut</h3>
+
+                <div class="chocolate-grid">
+
+                    <article class="chocolate-card">
+                        <img src="hazelnut-white-01.jpeg" alt="White Hazelnut Chocolate 1">
+                        <h3>35.rs only</h3>
+                    </article>
+
+                    <article class="chocolate-card">
+                        <img src="hazelnut-white-02.jpeg" alt="White Hazelnut Chocolate 2">
+                        <h3>35.rs only</h3>
+                    </article>
+
+                    <article class="chocolate-card">
+                        <img src="hazelnut-white-03.jpeg" alt="White Hazelnut Chocolate 3">
+                        <h3>35.rs only</h3>
+                    </article>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CUSTOMISATION -->
+
+        <section class="chocolate-collection" id="customisation">
+
+            <h2>Customisation Chocolates</h2>
+
+            <p class="collection-description">
+                Personalised dark chocolates made to add a special touch
+                to your celebrations.
+            </p>
+
+            <div class="chocolate-grid">
+
+                <article class="chocolate-card">
+                    <img src="custom-dark-01.jpeg" alt="Custom Dark Chocolate 1">
+                    <h3>349.rs only</h3>
+                </article>
+
+                <article class="chocolate-card">
+                    <img src="custom-dark-02.jpeg" alt="Custom Dark Chocolate 2">
+                    <h3>349.rs only</h3>
+                </article>
+
+                <article class="chocolate-card">
+                    <img src="custom-dark-03.jpeg" alt="Custom Dark Chocolate 3">
+                    <h3>349.rs only</h3>
+                </article>
+
+                <article class="chocolate-card">
+                    <img src="custom-dark-04.jpeg" alt="Custom Dark Chocolate 4">
+                    <h3>349.rs only</h3>
+                </article>
+
+                <article class="chocolate-card">
+                    <img src="custom-dark-05.jpeg" alt="Custom Dark Chocolate 5">
+                    <h3>349.rs only</h3>
+                </article>
+
+            </div>
+
+            <div class="collection-note">
+
+                <h3>Make It Personal ♡</h3>
+
+                <p>
+                    Have a special idea in mind?
+                    Explore our customisation page and create chocolates
+                    for your special moments.
+                </p>
+
+                <br>
+
+                <a href="customisation.html" class="explore-button">
+                    Explore Customisation
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+        <p>AS Cocoa Treat Corner</p>
+        <p>Made with passion, made for you ♡</p>
+    </footer>
+
+    <!-- MY CHOCOLATE BOX CART SCRIPT -->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+        // =========================================
+        // AS COCOA TREAT CORNER - ONLINE ORDERING
+        // =========================================
+
+        // IMPORTANT:
+        // Replace this with your WhatsApp number.
+        // Include country code 91, without + or spaces.
+        const WHATSAPP_NUMBER = "918073400481";
+
+        const STORAGE_KEY = "asCocoaTreatCornerCart";
+
+        const chocolateCards = document.querySelectorAll(".chocolate-card");
+
+        const cart = new Map();
+
+        // =========================================
+        // LOAD SAVED CART
+        // =========================================
+
+        try {
+            const savedCart = JSON.parse(
+                localStorage.getItem(STORAGE_KEY) || "[]"
+            );
+
+            savedCart.forEach(item => {
+                if (
+                    item &&
+                    item.id &&
+                    Number.isFinite(item.price) &&
+                    Number.isInteger(item.quantity) &&
+                    item.quantity > 0
+                ) {
+                    cart.set(item.id, item);
+                }
+            });
+
+        } catch (error) {
+            console.warn("Could not load saved cart.", error);
+        }
+
+        // =========================================
+        // NOTIFICATION
+        // =========================================
+
+        const message = document.createElement("div");
+
+        message.className = "box-message";
+
+        document.body.appendChild(message);
+
+        function showMessage(text) {
+
+            message.textContent = text;
+            message.style.display = "block";
+
+            clearTimeout(message.timer);
+
+            message.timer = setTimeout(() => {
+                message.style.display = "none";
+            }, 2500);
+        }
+
+        // =========================================
+        // CREATE CART BUTTON
+        // =========================================
+
+        const cartToggle = document.createElement("button");
+
+        cartToggle.className = "cart-toggle";
+        cartToggle.type = "button";
+
+        document.body.appendChild(cartToggle);
+
+        // =========================================
+        // CREATE CART PANEL
+        // =========================================
+
+        const cartPanel = document.createElement("div");
+
+        cartPanel.className = "cart-panel";
+
+        cartPanel.innerHTML = `
+            <div class="cart-header">
+                <h3>♡ My Chocolate Box</h3>
+                <button class="cart-close" type="button">×</button>
+            </div>
+
+            <div class="cart-items"></div>
+
+            <div class="cart-total">
+                <span>Total</span>
+                <span class="cart-total-value">₹0</span>
+            </div>
+
+            <button
+                type="button"
+                class="checkout-button"
+                style="
+                    width:100%;
+                    padding:14px;
+                    margin-top:20px;
+                    border:0;
+                    border-radius:25px;
+                    background:#f2d6bd;
+                    color:#351511;
+                    font-size:15px;
+                    font-weight:bold;
+                    cursor:pointer;
+                "
+            >
+                Proceed to Checkout ♡
+            </button>
+        `;
+
+        document.body.appendChild(cartPanel);
+
+        const cartItems = cartPanel.querySelector(".cart-items");
+
+        const cartTotal = cartPanel.querySelector(".cart-total-value");
+
+        const checkoutButton =
+            cartPanel.querySelector(".checkout-button");
+
+        // =========================================
+        // CHECKOUT FORM
+        // =========================================
+
+        const checkoutPanel = document.createElement("div");
+
+        checkoutPanel.style.cssText = `
+            display:none;
+            position:fixed;
+            top:50%;
+            left:50%;
+            transform:translate(-50%,-50%);
+            width:420px;
+            max-width:calc(100vw - 30px);
+            max-height:85vh;
+            overflow-y:auto;
+            padding:25px;
+            border-radius:22px;
+            background:#351511;
+            color:white;
+            z-index:10003;
+            box-shadow:0 10px 40px rgba(0,0,0,0.4);
+            border:1px solid rgba(255,255,255,0.25);
+        `;
+
+        checkoutPanel.innerHTML = `
+
+            <div style="
+                display:flex;
+                justify-content:space-between;
+                align-items:center;
+                margin-bottom:20px;
+            ">
+                <h2 style="color:white;margin:0;">
+                    Complete Your Order ♡
+                </h2>
+
+                <button
+                    type="button"
+                    class="checkout-close"
+                    style="
+                        background:none;
+                        border:none;
+                        color:white;
+                        font-size:26px;
+                        cursor:pointer;
+                    "
+                >×</button>
+            </div>
+
+            <form id="customerOrderForm">
+
+                <label>Your Name</label>
+
+                <input
+                    type="text"
+                    id="customerName"
+                    required
+                    placeholder="Enter your name"
+                >
+
+                <label>Phone Number</label>
+
+                <input
+                    type="tel"
+                    id="customerPhone"
+                    required
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                    placeholder="10-digit mobile number"
+                >
+
+                <label>Order Type</label>
+
+                <select id="orderType" required>
+                    <option value="">Select order type</option>
+                    <option value="Home Delivery">Home Delivery</option>
+                    <option value="Home Pickup">Home Pickup</option>
+                </select>
+
+                <div id="addressContainer">
+
+                    <label>Delivery Address</label>
+
+                    <textarea
+                        id="customerAddress"
+                        rows="3"
+                        placeholder="Enter your complete delivery address"
+                    ></textarea>
+
+                </div>
+
+                <label>Additional Instructions (Optional)</label>
+
+                <textarea
+                    id="orderNotes"
+                    rows="3"
+                    placeholder="Any special instructions?"
+                ></textarea>
+
+                <div style="
+                    margin:20px 0;
+                    padding:14px;
+                    background:rgba(255,255,255,0.10);
+                    border-radius:12px;
+                    line-height:1.7;
+                ">
+                    <p style="margin:0;">
+                        Your order will be sent to AS Cocoa Treat Corner
+                        through WhatsApp.
+                    </p>
+
+                    <p style="margin:8px 0 0;">
+                        Delivery charges, if applicable, will be confirmed
+                        separately.
+                    </p>
+                </div>
+
+                <button
+                    type="submit"
+                    style="
+                        width:100%;
+                        padding:14px;
+                        background:#f2d6bd;
+                        color:#351511;
+                        border:0;
+                        border-radius:25px;
+                        font-weight:bold;
+                        font-size:15px;
+                        cursor:pointer;
+                    "
+                >
+                    Place Order on WhatsApp ♡
+                </button>
+
+            </form>
+        `;
+
+        document.body.appendChild(checkoutPanel);
+
+        // =========================================
+        // CHECKOUT FORM STYLES
+        // =========================================
+
+        const checkoutStyle = document.createElement("style");
+
+        checkoutStyle.textContent = `
+
+            #customerOrderForm label {
+                display:block;
+                text-align:left;
+                margin:14px 0 7px;
+                color:#f2d6bd;
+                font-size:14px;
+            }
+
+            #customerOrderForm input,
+            #customerOrderForm select,
+            #customerOrderForm textarea {
+                display:block;
+                width:100%;
+                box-sizing:border-box;
+                padding:12px;
+                border-radius:10px;
+                border:1px solid rgba(255,255,255,0.3);
+                background:rgba(255,255,255,0.12);
+                color:white;
+                outline:none;
+                font-family:inherit;
+                font-size:14px;
+            }
+
+            #customerOrderForm input::placeholder,
+            #customerOrderForm textarea::placeholder {
+                color:rgba(255,255,255,0.65);
+            }
+
+            #customerOrderForm select option {
+                color:#351511;
+                background:white;
+            }
+
+            #customerOrderForm input:focus,
+            #customerOrderForm select:focus,
+            #customerOrderForm textarea:focus {
+                border-color:#f2d6bd;
+            }
+
+        `;
+
+        document.head.appendChild(checkoutStyle);
+
+        // =========================================
+        // OPEN AND CLOSE CART
+        // =========================================
+
+        cartToggle.addEventListener("click", function () {
+
+            cartPanel.classList.toggle("is-open");
+
+        });
+
+        cartPanel.querySelector(".cart-close")
+            .addEventListener("click", function () {
+
+                cartPanel.classList.remove("is-open");
+
+            });
+
+        // =========================================
+        // OPEN CHECKOUT
+        // =========================================
+
+        checkoutButton.addEventListener("click", function () {
+
+            if (cart.size === 0) {
+
+                showMessage("Please add chocolates first!");
+
+                return;
+            }
+
+            checkoutPanel.style.display = "block";
+
+            cartPanel.classList.remove("is-open");
+
+        });
+
+        // =========================================
+        // CLOSE CHECKOUT
+        // =========================================
+
+        checkoutPanel.querySelector(".checkout-close")
+            .addEventListener("click", function () {
+
+                checkoutPanel.style.display = "none";
+
+            });
+
+        // =========================================
+        // DELIVERY ADDRESS VISIBILITY
+        // =========================================
+
+        const orderType = checkoutPanel.querySelector("#orderType");
+
+        const addressContainer =
+            checkoutPanel.querySelector("#addressContainer");
+
+        const customerAddress =
+            checkoutPanel.querySelector("#customerAddress");
+
+        orderType.addEventListener("change", function () {
+
+            if (orderType.value === "Home Delivery") {
+
+                addressContainer.style.display = "block";
+
+                customerAddress.required = true;
+
+            } else {
+
+                addressContainer.style.display = "none";
+
+                customerAddress.required = false;
+
+                customerAddress.value = "";
+
+            }
+
+        });
+
+        // =========================================
+        // SAVE CART
+        // =========================================
+
+        function saveCart() {
+
+            try {
+
+                localStorage.setItem(
+                    STORAGE_KEY,
+                    JSON.stringify(Array.from(cart.values()))
+                );
+
+            } catch (error) {
+
+                console.warn("Could not save cart.", error);
+
+            }
+        }
+
+        // =========================================
+        // UPDATE CART
+        // =========================================
+
+        function renderCart() {
+
+            cartItems.innerHTML = "";
+
+            let total = 0;
+
+            let itemCount = 0;
+
+            cart.forEach(item => {
+
+                const subtotal = item.price * item.quantity;
+
+                total += subtotal;
+
+                itemCount += item.quantity;
+
+                const row = document.createElement("div");
+
+                row.className = "cart-item";
+
+                const image = document.createElement("img");
+
+                image.src = item.image;
+
+                image.alt = item.name;
+
+                const details = document.createElement("div");
+
+                details.className = "cart-item-details";
+
+                const name = document.createElement("div");
+
+                name.className = "cart-item-name";
+
+                name.textContent = item.name;
+
+                const price = document.createElement("div");
+
+                price.className = "cart-item-price";
+
+                price.textContent = `₹${item.price} each`;
+
+                const quantityBox = document.createElement("div");
+
+                quantityBox.className = "cart-quantity";
+
+                const minus = document.createElement("button");
+
+                minus.type = "button";
+
+                minus.textContent = "−";
+
+                minus.addEventListener("click", function () {
+
+                    changeQuantity(item.id, -1);
+
+                });
+
+                const quantity = document.createElement("span");
+
+                quantity.textContent = item.quantity;
+
+                const plus = document.createElement("button");
+
+                plus.type = "button";
+
+                plus.textContent = "+";
+
+                plus.addEventListener("click", function () {
+
+                    changeQuantity(item.id, 1);
+
+                });
+
+                quantityBox.append(minus, quantity, plus);
+
+                const subtotalText = document.createElement("div");
+
+                subtotalText.className = "cart-item-price";
+
+                subtotalText.textContent = `Subtotal: ₹${subtotal}`;
+
+                const remove = document.createElement("button");
+
+                remove.type = "button";
+
+                remove.className = "cart-remove";
+
+                remove.textContent = "Remove";
+
+                remove.addEventListener("click", function () {
+
+                    cart.delete(item.id);
+
+                    saveCart();
+
+                    renderCart();
+
+                });
+
+                details.append(
+                    name,
+                    price,
+                    quantityBox,
+                    subtotalText,
+                    remove
+                );
+
+                row.append(image, details);
+
+                cartItems.appendChild(row);
+
+            });
+
+            if (cart.size === 0) {
+
+                cartItems.innerHTML = `
+                    <div class="cart-empty">
+                        Your chocolate box is empty ♡
+                        <br><br>
+                        Add your favourite chocolates!
+                    </div>
+                `;
+
+            }
+
+            cartTotal.textContent = `₹${total}`;
+
+            cartToggle.textContent =
+                `My Chocolate Box (${itemCount})`;
+
+            checkoutButton.disabled = cart.size === 0;
+
+            checkoutButton.style.opacity =
+                cart.size === 0 ? "0.5" : "1";
+
+            saveCart();
+
+        }
+
+        // =========================================
+        // CHANGE QUANTITY
+        // =========================================
+
+        function changeQuantity(id, amount) {
+
+            const item = cart.get(id);
+
+            if (!item) return;
+
+            item.quantity += amount;
+
+            if (item.quantity <= 0) {
+
+                cart.delete(id);
+
+            } else {
+
+                cart.set(id, item);
+
+            }
+
+            renderCart();
+
+        }
+
+        // =========================================
+        // PRODUCT CARDS
+        // =========================================
+
+        chocolateCards.forEach((card, index) => {
+
+            const heading = card.querySelector("h3");
+
+            const image = card.querySelector("img");
+
+            if (!heading || !image) return;
+
+            const priceMatch = heading.textContent.match(
+                /(\d+(?:\.\d+)?)/
+            );
+
+            if (!priceMatch) return;
+
+            const price = Number(priceMatch[1]);
+
+            const name = image.alt || `Chocolate ${index + 1}`;
+
+            const id = image.getAttribute("src") || `product-${index}`;
+
+            // CREATE SHOPPING CONTROLS
+
+            const controls = document.createElement("div");
+
+            controls.className = "shop-controls";
+
+            const quantityControl = document.createElement("div");
+
+            quantityControl.className = "quantity-control";
+
+            const minus = document.createElement("button");
+
+            minus.type = "button";
+
+            minus.textContent = "−";
+
+            const quantityInput = document.createElement("input");
+
+            quantityInput.type = "number";
+
+            quantityInput.min = "1";
+
+            quantityInput.step = "1";
+
+            quantityInput.value = "1";
+
+            quantityInput.inputMode = "numeric";
+
+            quantityInput.setAttribute(
+                "aria-label",
+                `Quantity for ${name}`
+            );
+
+            const plus = document.createElement("button");
+
+            plus.type = "button";
+
+            plus.textContent = "+";
+
+            minus.addEventListener("click", function () {
+
+                const currentQuantity = quantityInput.valueAsNumber;
+
+                quantityInput.value = String(
+                    Number.isInteger(currentQuantity) && currentQuantity > 1
+                        ? currentQuantity - 1
+                        : 1
+                );
+
+            });
+
+            plus.addEventListener("click", function () {
+
+                const currentQuantity = quantityInput.valueAsNumber;
+
+                quantityInput.value = String(
+                    Number.isInteger(currentQuantity) && currentQuantity > 0
+                        ? currentQuantity + 1
+                        : 2
+                );
+
+            });
+
+            quantityControl.append(minus, quantityInput, plus);
+
+            const addButton = document.createElement("button");
+
+            addButton.type = "button";
+
+            addButton.className = "add-to-box";
+
+            addButton.textContent = "Add to My Chocolate Box";
+
+            addButton.addEventListener("click", function () {
+
+                const selectedQuantity = quantityInput.valueAsNumber;
+
+                if (
+                    !Number.isSafeInteger(selectedQuantity) ||
+                    selectedQuantity < 1
+                ) {
+
+                    showMessage("Enter a whole quantity of at least 1.");
+
+                    quantityInput.focus();
+
+                    return;
+
+                }
+
+                const existing = cart.get(id);
+
+                if (existing) {
+
+                    existing.quantity += selectedQuantity;
+
+                } else {
+
+                    cart.set(id, {
+
+                        id: id,
+
+                        name: name,
+
+                        price: price,
+
+                        image: image.getAttribute("src"),
+
+                        quantity: selectedQuantity
+
+                    });
+
+                }
+
+                quantityInput.value = "1";
+
+                renderCart();
+
+                showMessage(`${name} added to your chocolate box ♡`);
+
+            });
+
+            controls.append(quantityControl, addButton);
+
+            card.appendChild(controls);
+
+        });
+
+        // =========================================
+        // PLACE ORDER THROUGH WHATSAPP
+        // =========================================
+
+        const customerOrderForm =
+            checkoutPanel.querySelector("#customerOrderForm");
+
+        customerOrderForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            if (cart.size === 0) {
+
+                showMessage("Your chocolate box is empty!");
+
+                return;
+
+            }
+
+            if (WHATSAPP_NUMBER === "91XXXXXXXXXX") {
+
+                alert(
+                    "Please add your correct WhatsApp number in the script first."
+                );
+
+                return;
+
+            }
+
+            const customerName =
+                checkoutPanel.querySelector("#customerName").value.trim();
+
+            const customerPhone =
+                checkoutPanel.querySelector("#customerPhone").value.trim();
+
+            const selectedOrderType = orderType.value;
+
+            const address = customerAddress.value.trim();
+
+            const notes =
+                checkoutPanel.querySelector("#orderNotes").value.trim();
+
+            if (!customerName || !customerPhone || !selectedOrderType) {
+
+                alert("Please complete all required details.");
+
+                return;
+
+            }
+
+            if (
+                selectedOrderType === "Home Delivery" &&
+                !address
+            ) {
+
+                alert("Please enter your delivery address.");
+
+                return;
+
+            }
+
+            let total = 0;
+
+            let orderMessage = "";
+
+            orderMessage += "🍫 *NEW ORDER - AS COCOA TREAT CORNER* 🍫\n\n";
+
+            orderMessage += "*CUSTOMER DETAILS*\n";
+
+            orderMessage += `Name: ${customerName}\n`;
+
+            orderMessage += `Phone: ${customerPhone}\n`;
+
+            orderMessage += `Order Type: ${selectedOrderType}\n`;
+
+            if (selectedOrderType === "Home Delivery") {
+
+                orderMessage += `Address: ${address}\n`;
+
+            }
+
+            orderMessage += "\n*ORDER DETAILS*\n";
+
+            let number = 1;
+
+            cart.forEach(item => {
+
+                const subtotal = item.price * item.quantity;
+
+                total += subtotal;
+
+                orderMessage +=
+                    `${number}. ${item.name}\n` +
+                    `   Quantity: ${item.quantity}\n` +
+                    `   Price: ₹${item.price} each\n` +
+                    `   Subtotal: ₹${subtotal}\n\n`;
+
+                number++;
+
+            });
+
+            orderMessage += "--------------------------\n";
+
+            orderMessage += `*TOTAL: ₹${total}*\n`;
+
+            orderMessage += "--------------------------\n";
+
+            if (notes) {
+
+                orderMessage += `\nAdditional Instructions: ${notes}\n`;
+
+            }
+
+            orderMessage +=
+                "\nPlease confirm my order and delivery charges. Thank you! ♡";
+
+            const whatsappURL =
+                "https://wa.me/" +
+                WHATSAPP_NUMBER +
+                "?text=" +
+                encodeURIComponent(orderMessage);
+
+            window.open(whatsappURL, "_blank");
+
+        });
+
+        // =========================================
+        // INITIAL CART DISPLAY
+        // =========================================
+
+        renderCart();
+
+    });
+    </script>
+
+</body>
+
+</html>

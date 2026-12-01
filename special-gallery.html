@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Special Creations | AS Cocoa Treat Corner</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .gallery-page {
+            min-height: 100vh;
+            padding: 145px 7% 80px;
+            text-align: center;
+        }
+
+        .gallery-page h1 {
+            color: var(--cream);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 15px;
+        }
+
+        .gallery-intro {
+            color: var(--cream);
+            margin-bottom: 45px;
+        }
+
+        .gallery-grid {
+            max-width: 1150px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-card {
+            padding: 15px;
+            border-radius: 22px;
+            background: rgba(255, 250, 247, 0.20);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            transition: 0.3s;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 260px;
+            object-fit: contain;
+            border-radius: 15px;
+        }
+
+        .gallery-back {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 13px 25px;
+            border-radius: 30px;
+            background: rgba(53, 21, 17, 0.7);
+            border: 1px solid rgba(255,255,255,0.4);
+            color: var(--cream);
+            text-decoration: none;
+        }
+
+        @media(max-width: 600px) {
+            .gallery-page {
+                padding: 125px 5% 55px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            AS Cocoa Treat Corner
+            <span>♡ Made with passion, made for you ♡</span>
+        </div>
+    </nav>
+
+    <main class="gallery-page">
+
+        <p class="bakery-label">HANDCRAFTED WITH LOVE</p>
+
+        <h1 id="gallery-title"></h1>
+
+        <p class="gallery-intro">
+            Explore our special chocolate creations.
+        </p>
+
+        <section class="gallery-grid" id="gallery-grid"></section>
+
+        <a href="SpecialCreations.html" class="gallery-back">
+            ← Back to Special Creations
+        </a>
+
+    </main>
+
+    <footer class="footer">
+        <p>AS Cocoa Treat Corner</p>
+        <p>Made with passion, made for you ♡</p>
+    </footer>
+
+    <script>
+
+        const galleries = {
+
+            sphere: {
+                title: "Surprise Crack Sphere",
+                images: [
+                    "surprise-crack-sphere-001.jpeg",
+                    "surprise-crack-sphere-02.jpeg",
+                    "surprise-crack-sphere-03.jpeg",
+                    "surprise-crack-sphere-04.jpeg"
+                ]
+            },
+
+            premium: {
+                title: "Premium Chocolates",
+                images: [
+                    "premium-chocolate-001.jpeg",
+                    "premium-chocolate-002.jpeg",
+                    "premium-chocolate-003.jpeg"
+                ]
+            },
+
+            sticks: {
+                title: "Stick Chocolates",
+                images: [
+                    "stick-chocolate-001.jpeg",
+                    "stick-chocolate-002.jpeg",
+                    "stick-chocolate-003.jpeg",
+                    "stick-chocolate-004.jpeg"
+                ]
+            },
+
+            boxes: {
+                title: "Premium Gift Boxes",
+                images: [
+                    "premium-gift-box-01.jpeg"
+                ]
+            }
+
+           
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const category = params.get("category");
+
+        const selectedGallery = galleries[category];
+
+        const title = document.getElementById("gallery-title");
+        const grid = document.getElementById("gallery-grid");
+
+        if (selectedGallery) {
+
+            title.textContent = selectedGallery.title;
+
+            selectedGallery.images.forEach((image, index) => {
+
+                const card = document.createElement("div");
+                card.className = "gallery-card";
+
+                const img = document.createElement("img");
+                img.src = "./" + image;
+
+                img.onerror = function () {
+                    console.log("Image not found:", image);
+                };
+                img.alt = selectedGallery.title + " " + (index + 1);
+                img.loading = "lazy";
+
+                card.appendChild(img);
+                grid.appendChild(card);
+
+            });
+
+        } else {
+
+            title.textContent = "Special Creations";
+            grid.innerHTML = "<p style='color:var(--cream)'>Gallery not found.</p>";
+
+        }
+
+    </script>
+
+</body>
+</html>

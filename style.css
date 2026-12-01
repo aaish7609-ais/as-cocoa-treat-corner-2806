@@ -1,0 +1,805 @@
+/* =========================================
+   AS COCOA TREAT CORNER
+   MAIN WEBSITE STYLESHEET
+========================================= */
+
+/* =========================================
+   1. ROOT VARIABLES
+========================================= */
+
+:root {
+    --dark-chocolate: #f5f0f0;
+    --chocolate: #ddcecc;
+    --cream: #fffcfa;
+    --gold: #f2ecea;
+
+    --glass: rgba(190, 130, 91, 0.68);
+    --glass-border: rgba(255, 255, 255, 0.65);
+
+    --text-dark: #51332e;
+    --text-light: #fffcfa;
+
+    --shadow: 0 12px 35px rgba(53, 21, 17, 0.15);
+}
+
+
+/* =========================================
+   2. RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Georgia, "Times New Roman", serif;
+
+    background-image: url("AS cocoa Treat Corner bg.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+
+    color: var(--text-light);
+    overflow-x: hidden;
+}
+
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    font-family: inherit;
+}
+
+
+/* =========================================
+   3. NAVIGATION
+========================================= */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    min-height: 85px;
+
+    padding: 15px 5%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    z-index: 1000;
+
+    background: rgba(53, 21, 17, 0.84);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    border-bottom: 1px solid rgba(88, 46, 46, 0.12);
+
+    transition: 0.3s ease;
+}
+
+.navbar.scrolled {
+    min-height: 72px;
+    background: rgba(53, 21, 17, 0.95);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.18);
+}
+
+.logo {
+    color: var(--cream);
+    font-size: 21px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.logo span {
+    display: block;
+    margin-top: 5px;
+
+    font-size: 11px;
+    font-weight: normal;
+    letter-spacing: 1px;
+
+    color: var(--chocolate);
+}
+
+.navbar nav,
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.navbar nav a,
+.nav-links a {
+    color: var(--cream);
+    font-size: 13px;
+    text-decoration: none;
+
+    position: relative;
+    transition: 0.3s ease;
+}
+
+.navbar nav a::after,
+.nav-links a::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+
+    width: 0;
+    height: 2px;
+
+    background: #e6c7b8;
+    transition: width 0.3s ease;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active,
+.nav-links a:hover,
+.nav-links a.active {
+    color: #e6c7b8;
+}
+
+.navbar nav a:hover::after,
+.navbar nav a.active::after,
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+
+/* =========================================
+   4. GENERAL SECTIONS
+========================================= */
+
+section {
+    position: relative;
+    width: 100%;
+    scroll-margin-top: 100px;
+}
+
+.section-content {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px;
+    border-radius: 25px;
+
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    box-shadow: var(--shadow);
+}
+
+.section-label {
+    display: block;
+    margin-bottom: 15px;
+
+    color: #8b5147;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.section-title {
+    margin-bottom: 20px;
+
+    color: var(--dark-chocolate);
+    font-size: clamp(30px, 5vw, 50px);
+    text-align: center;
+}
+
+.section-text {
+    color: var(--text-dark);
+    line-height: 1.9;
+    text-align: center;
+}
+
+
+/* =========================================
+   5. GLASS EFFECT
+========================================= */
+
+.glass,
+.glass-card,
+.product-card,
+.contact-card {
+    background: rgba(255, 252, 250, 0.70);
+
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 22px;
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    box-shadow: var(--shadow);
+}
+
+
+/* =========================================
+   6. BUTTONS
+========================================= */
+
+.button,
+.primary-button,
+.home-button {
+    display: inline-block;
+
+    padding: 13px 28px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: var(--dark-chocolate);
+    color: var(--cream);
+
+    text-decoration: none;
+    font-size: 14px;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.button:hover,
+.primary-button:hover,
+.home-button:hover {
+    background: #704037;
+    transform: translateY(-4px);
+}
+
+
+/* =========================================
+   7. HERO
+========================================= */
+
+.hero {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 130px 7% 80px;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 900px;
+    margin: auto;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 70px);
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+
+/* =========================================
+   8. CHARACTERS
+========================================= */
+
+.as-character,
+.section-character {
+    display: inline-block;
+    max-width: 100%;
+    object-fit: contain;
+
+    animation: characterFloat 4s ease-in-out infinite;
+
+    transition: transform 0.3s ease;
+}
+
+.as-character:hover,
+.section-character:hover,
+.character-active {
+    transform: translateY(-8px) scale(1.04);
+}
+
+@keyframes characterFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+
+/* =========================================
+   9. PRODUCT COLLECTIONS
+========================================= */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    overflow: hidden;
+    padding: 20px;
+
+    color: var(--dark-chocolate);
+    text-align: center;
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover,
+.card-active {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 40px rgba(53, 21, 17, 0.2);
+}
+
+.product-card img {
+    display: block;
+
+    width: 100%;
+    height: 230px;
+
+    object-fit: cover;
+    border-radius: 16px;
+
+    margin-bottom: 18px;
+}
+
+.product-card h3 {
+    color: var(--dark-chocolate);
+    margin-bottom: 10px;
+}
+
+.product-card p {
+    color: var(--text-dark);
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   10. CONTACT
+========================================= */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.contact-card {
+    padding: 30px;
+    text-align: center;
+    color: var(--dark-chocolate);
+}
+
+.contact-card h2 {
+    margin-bottom: 15px;
+}
+
+.contact-card p {
+    color: var(--text-dark);
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   11. FOOTER
+========================================= */
+
+.footer {
+    padding: 35px 20px;
+
+    background: rgba(53, 21, 17, 0.94);
+
+    text-align: center;
+    color: var(--cream);
+}
+
+.footer p {
+    margin-bottom: 10px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.footer span {
+    color: var(--chocolate);
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   12. SCROLL REVEAL
+========================================= */
+
+section,
+.product-card,
+.contact-card {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+section.visible,
+.product-card.visible,
+.contact-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   13. PAGE TRANSITIONS
+========================================= */
+
+body {
+    animation: pageAppear 0.7s ease;
+}
+
+@keyframes pageAppear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* =========================================
+   14. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .navbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .navbar nav,
+    .nav-links {
+        justify-content: flex-start;
+        gap: 15px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    body {
+        background-attachment: scroll;
+    }
+
+    .navbar {
+        padding: 12px 5%;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .navbar nav,
+    .nav-links {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 12px;
+    }
+
+    .navbar nav a,
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .product-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-content {
+        padding: 25px 18px;
+    }
+
+    .hero {
+        padding: 150px 5% 60px;
+    }
+
+}
+
+
+/* =========================================
+   15. IMAGE RESPONSIVENESS
+========================================= */
+
+img {
+    max-width: 100%;
+}
+
+
+/* =========================================
+   TRANSPARENT CHOCOLATE GLASS EFFECT
+========================================= */
+
+.section-content,
+.glass,
+.glass-card,
+.glass-panel,
+.home-glass,
+.hero-content,
+.offer-card,
+.offer-note,
+.contact-card,
+.contact-message,
+.collection-card,
+.home-character-card,
+.product-card,
+.special-card,
+.about-card,
+.about-message,
+.special-content {
+
+    background: rgba(75, 35, 27, 0.24) !important;
+
+    backdrop-filter: blur(7px) saturate(125%) !important;
+    -webkit-backdrop-filter: blur(7px) saturate(125%) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+
+    box-shadow:
+        0 8px 32px rgba(25, 8, 5, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+
+/* Keep text readable */
+
+.home-glass,
+.hero-content,
+.offer-card,
+.offer-note,
+.contact-card,
+.contact-message,
+.collection-card,
+.home-character-card,
+.product-card,
+.special-card {
+    color: var(--cream);
+}
+
+
+/* =========================================
+   COCO & LUMI ALIGNMENT
+========================================= */
+
+.as-character,
+.section-character {
+    display: block;
+    position: relative;
+    margin-left: auto;
+    margin-right: auto;
+
+    width: auto;
+    max-width: 100%;
+    height: auto;
+
+    object-fit: contain;
+}
+
+
+/* Keep character images centred */
+
+.character-container,
+.character-wrapper,
+.characters-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    flex-wrap: wrap;
+}
+
+
+/* Homepage Coco and Lumi image */
+
+.hero-content > img {
+    display: block;
+    margin: 0 auto 25px;
+    object-fit: contain;
+    object-position: center;
+}
+
+
+/* Prevent character movement from affecting alignment */
+
+.as-character,
+.section-character {
+    animation: characterFloat 4s ease-in-out infinite;
+}
+
+
+/* =========================================
+   AS COCOA TREAT CORNER
+   REFINED TRANSPARENT GLASS
+========================================= */
+
+.section-content,
+.glass,
+.glass-card,
+.glass-panel,
+.home-glass,
+.hero-content,
+.offer-card,
+.offer-note,
+.contact-card,
+.contact-message,
+.collection-card,
+.home-character-card,
+.product-card,
+.special-card,
+.about-card,
+.about-message,
+.special-content {
+
+    /* CHANGED: transparent chocolate background */
+    background: rgba(75, 35, 27, 0.18) !important;
+
+    backdrop-filter: blur(1px) saturate(135%) !important;
+    -webkit-backdrop-filter: blur(0px) saturate(1%) !important;
+
+    border: 1px solid rgba(255, 235, 215, 0.25) !important;
+
+    box-shadow:
+        0 8px 30px rgba(164, 144, 149, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+
+/* =========================================
+   TEXT VISIBILITY
+========================================= */
+
+.home-glass h1,
+.home-glass h2,
+.home-glass h3,
+.hero-content h1,
+.offer-card h2,
+.offer-note h2,
+.contact-card h2,
+.contact-message h2,
+.collection-card h3,
+.home-character-card h3,
+.product-card h3,
+.special-card h2,
+.section-content h1,
+.section-content h2,
+.section-content h3 {
+
+    color: #fffdfc !important;
+
+    text-shadow: 0 2px 5px rgba(187, 109, 124, 0.65);
+}
+
+
+.home-glass p,
+.hero-content p,
+.offer-card p,
+.offer-note p,
+.contact-card p,
+.contact-message p,
+.collection-card p,
+.home-character-card p,
+.product-card p,
+.section-content p {
+
+    color: #fff8f0 !important;
+
+    text-shadow: 0 1px 4px rgba(233, 224, 226, 0.75);
+
+    line-height: 1.9;
+}
+
+
+/* =========================================
+   GLASS BUTTONS
+========================================= */
+
+.home-button,
+.offer-button {
+
+    background: rgba(233, 115, 100, 0.88) !important;
+
+    color: #fff8f0 !important;
+
+    border: 1px solid rgba(255, 235, 215, 0.35);
+}
+
+
+/* =========================================
+   KEEP ORIGINAL BACKGROUND
+========================================= */
+
+body {
+    background-image: url("AS cocoa Treat Corner bg.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+
+/* FIXED HERO CHARACTER POSITION */
+
+.home-hero {
+    position: relative;
+    min-height: 650px;
+}
+
+.hero-content {
+    position: relative;
+    min-height: 600px;
+    width: 100%;
+    padding: 70px 5%;
+    text-align: left;
+}
+
+.hero-content img {
+    position: absolute;
+    right: 0%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 65vw;
+    max-width: 850px;
+    height: 750px;
+    left: auto;
+    transform: translateY(-50%) scale(1.50) !important;
+    transform-origin: center;
+    object-fit: contain;
+    z-index: 5;
+}
+
+.hero-content h1,
+.hero-content p,
+.hero-content a {
+    position: relative;
+    z-index: 0;
+    max-width: 50%;
+    text-align: left;
+}
+
+
+/* =========================================
+   END REFINED GLASS
+========================================= */
+
+
+/* =========================================
+   END OF AS COCOA TREAT CORNER STYLES
+========================================= */

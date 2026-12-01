@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AS Cocoa Treat Corner — Our Chocolate World</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .shop-page {
+            min-height: 100vh;
+            padding: 145px 7% 80px;
+            text-align: center;
+        }
+
+        .shop-page h1 {
+            color: var(--cream);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin: 15px 0;
+        }
+
+        .shop-intro {
+            max-width: 700px;
+            margin: 0 auto 55px;
+            color: var(--cream);
+            line-height: 1.9;
+        }
+
+        .shop-collections {
+            max-width: 1150px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .shop-collection-card {
+            min-height: 270px;
+            padding: 35px 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 24px;
+            background: rgba(255, 250, 247, 0.20);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 8px 30px rgba(35, 12, 8, 0.15);
+            transition: 0.35s;
+        }
+
+        .shop-collection-card:hover {
+            transform: translateY(-9px);
+            background: rgba(255, 250, 247, 0.29);
+        }
+
+        .shop-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .shop-collection-card h2 {
+            color: var(--cream);
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        .shop-collection-card p {
+            color: var(--cream);
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        .shop-collection-card a {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 30px;
+            background: rgba(53, 21, 17, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: var(--cream);
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .shop-collection-card a:hover {
+            background: rgba(53, 21, 17, 0.95);
+            transform: translateY(-3px);
+        }
+
+        .shop-message {
+            max-width: 750px;
+            margin: 65px auto 0;
+            padding: 30px;
+            border-radius: 22px;
+            background: rgba(255, 250, 247, 0.20);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(14px);
+            color: var(--cream);
+            line-height: 1.9;
+        }
+
+        @media (max-width: 600px) {
+            .shop-page {
+                padding: 125px 5% 55px;
+            }
+
+            .shop-collections {
+                grid-template-columns: 1fr;
+            }
+
+            .shop-collection-card {
+                min-height: 230px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            AS Cocoa Treat Corner
+            <span>♡ Made with passion, made for you ♡</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="story.html">About</a>
+            <a href="chocoshop.html">Bakery</a>
+            <a href="story.html">Our Story</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+    </nav>
+
+
+    <!-- SHOP PAGE -->
+
+    <main class="shop-page">
+
+        <p class="bakery-label">WELCOME TO OUR LITTLE WORLD</p>
+
+        <h1>Explore Our Collections</h1>
+
+        <p class="shop-intro">
+            From handcrafted chocolates to personalised creations,
+            discover something sweet for every moment.
+
+            Every collection is made with passion, creativity and love.
+        </p>
+
+
+        <!-- COLLECTION CARDS -->
+
+        <section class="shop-collections">
+
+
+            <!-- CHOCOLATES -->
+
+            <article class="shop-collection-card">
+
+                <div class="shop-icon">🍫</div>
+
+                <h2>Our Chocolates</h2>
+
+                <p>
+                    Explore 46 handcrafted chocolates across
+                    white, dark, Kunafa, Caramel and Hazelnut collections.
+                </p>
+
+                <a href="chocolates.html">Explore Chocolates</a>
+
+            </article>
+
+
+            <!-- CUSTOMISATION -->
+
+            <article class="shop-collection-card">
+
+                <div class="shop-icon">♡</div>
+
+                <h2>Customisation</h2>
+
+                <p>
+                    Add a personal touch to your chocolate creations
+                    and make your special moments memorable.
+                </p>
+
+                <a href="customisation.html">Explore Customisation</a>
+
+            </article>
+
+
+            <!-- SPECIAL CREATIONS -->
+
+            <article class="shop-collection-card">
+
+                <div class="shop-icon">✨</div>
+
+                <h2>Special Creations</h2>
+
+                <p>
+                    Discover Surprise Crack Spheres, Premium Chocolates,
+                    Stick Chocolates and Premium Gift Boxes.
+                </p>
+
+                <a href="SpecialCreations.html">Explore Special Creations</a>
+
+            </article>
+
+
+            <!-- OFFERS -->
+
+            <article class="shop-collection-card">
+
+                <div class="shop-icon">🎀</div>
+
+                <h2>Special Offers</h2>
+
+                <p>
+                    Discover sweet offers for celebrations,
+                    birthdays, anniversaries and special occasions.
+                </p>
+
+                <a href="offers.html">Explore Offers</a>
+
+            </article>
+
+
+        </section>
+
+
+        <!-- MESSAGE -->
+
+        <section class="shop-message">
+
+            <h2>A Little Sweetness for Every Moment ♡</h2>
+
+            <p>
+                Whether you are choosing a little treat for yourself
+                or planning something special for someone you love,
+                there is always something waiting for you here.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <p>AS Cocoa Treat Corner</p>
+
+        <p>Made with passion, made for you ♡</p>
+
+    </footer>
+
+</body>
+
+</html>

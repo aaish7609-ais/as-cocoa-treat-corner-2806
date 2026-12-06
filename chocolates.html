@@ -881,31 +881,53 @@
         const WHATSAPP_NUMBER = "918073400481";
 
         const STORAGE_KEY = "asCocoaTreatCornerCart";
+        const CART_CLEAR_KEY = `${STORAGE_KEY}:clearedAt`;
+        const CART_UPDATED_KEY = `${STORAGE_KEY}:updatedAt`;
+        const PENDING_ORDER_KEY = `${STORAGE_KEY}:pendingWhatsAppOrder`;
 
         const chocolateCards = document.querySelectorAll(".chocolate-card");
 
         const cart = new Map();
+        let cartClearMarker = "";
+        let pendingWhatsAppConfirmation = false;
+        let hasLeftPageForWhatsApp = false;
+        let isConfirmingWhatsAppOrder = false;
 
         // =========================================
         // LOAD SAVED CART
         // =========================================
 
         try {
+            cartClearMarker = localStorage.getItem(CART_CLEAR_KEY) || "";
+            pendingWhatsAppConfirmation =
+                Boolean(localStorage.getItem(PENDING_ORDER_KEY));
+
+            const lastCartUpdate = Number(
+                localStorage.getItem(CART_UPDATED_KEY)
+            );
+            const cartIsNewerThanLastClear =
+                !cartClearMarker ||
+                (
+                    Number.isFinite(lastCartUpdate) &&
+                    lastCartUpdate > Number(cartClearMarker)
+                );
             const savedCart = JSON.parse(
                 localStorage.getItem(STORAGE_KEY) || "[]"
             );
 
-            savedCart.forEach(item => {
-                if (
-                    item &&
-                    item.id &&
-                    Number.isFinite(item.price) &&
-                    Number.isInteger(item.quantity) &&
-                    item.quantity > 0
-                ) {
-                    cart.set(item.id, item);
-                }
-            });
+            if (cartIsNewerThanLastClear) {
+                savedCart.forEach(item => {
+                    if (
+                        item &&
+                        item.id &&
+                        Number.isFinite(item.price) &&
+                        Number.isInteger(item.quantity) &&
+                        item.quantity > 0
+                    ) {
+                        cart.set(item.id, item);
+                    }
+                });
+            }
 
         } catch (error) {
             console.warn("Could not load saved cart.", error);
@@ -1272,10 +1294,18 @@
         function saveCart() {
 
             try {
+                synchronizeCartClearMarker();
 
                 localStorage.setItem(
                     STORAGE_KEY,
                     JSON.stringify(Array.from(cart.values()))
+                );
+                localStorage.setItem(
+                    CART_UPDATED_KEY,
+                    String(Math.max(
+                        Date.now(),
+                        Number(cartClearMarker || 0) + 1
+                    ))
                 );
 
             } catch (error) {
@@ -1285,12 +1315,28 @@
             }
         }
 
+        function synchronizeCartClearMarker() {
+
+            try {
+                const latestClearMarker =
+                    localStorage.getItem(CART_CLEAR_KEY) || "";
+
+                if (latestClearMarker !== cartClearMarker) {
+                    cart.clear();
+                    cartClearMarker = latestClearMarker;
+                }
+            } catch (error) {
+                console.warn("Could not check the saved cart state.", error);
+            }
+        }
+
         // =========================================
         // UPDATE CART
         // =========================================
 
         function renderCart() {
 
+            synchronizeCartClearMarker();
             cartItems.innerHTML = "";
 
             let total = 0;
@@ -1428,6 +1474,107 @@
             saveCart();
 
         }
+
+        function confirmWhatsAppOrderSent() {
+
+            if (
+                !pendingWhatsAppConfirmation ||
+                isConfirmingWhatsAppOrder
+            ) {
+                return;
+            }
+
+            isConfirmingWhatsAppOrder = true;
+
+            const orderWasSent = window.confirm(
+                "Did you send your order in WhatsApp?\n\n" +
+                "Choose OK to clear your chocolate box, or Cancel to keep it."
+            );
+
+            isConfirmingWhatsAppOrder = false;
+
+            if (!orderWasSent) {
+                pendingWhatsAppConfirmation = false;
+
+                try {
+                    localStorage.removeItem(PENDING_ORDER_KEY);
+                } catch (error) {
+                    console.warn(
+                        "Could not save the WhatsApp confirmation choice.",
+                        error
+                    );
+                }
+
+                return;
+            }
+
+            try {
+                cartClearMarker = String(Date.now());
+                localStorage.setItem(CART_CLEAR_KEY, cartClearMarker);
+                cart.clear();
+                localStorage.removeItem(STORAGE_KEY);
+                localStorage.removeItem(CART_UPDATED_KEY);
+                localStorage.removeItem(PENDING_ORDER_KEY);
+                pendingWhatsAppConfirmation = false;
+            } catch (error) {
+                cart.clear();
+                pendingWhatsAppConfirmation = false;
+                console.warn("Could not fully clear the saved cart.", error);
+                alert(
+                    "Your chocolate box was cleared for this visit, but " +
+                    "the browser could not fully save that change."
+                );
+            }
+
+            checkoutPanel.style.display = "none";
+            renderCart();
+
+        }
+
+        window.addEventListener("blur", function () {
+
+            if (pendingWhatsAppConfirmation) {
+                hasLeftPageForWhatsApp = true;
+            }
+
+        });
+
+        window.addEventListener("focus", function () {
+
+            if (hasLeftPageForWhatsApp) {
+                hasLeftPageForWhatsApp = false;
+                confirmWhatsAppOrderSent();
+            }
+
+        });
+
+        document.addEventListener("visibilitychange", function () {
+
+            if (document.visibilityState === "hidden") {
+                if (pendingWhatsAppConfirmation) {
+                    hasLeftPageForWhatsApp = true;
+                }
+                return;
+            }
+
+            if (hasLeftPageForWhatsApp) {
+                hasLeftPageForWhatsApp = false;
+                confirmWhatsAppOrderSent();
+            }
+
+        });
+
+        window.addEventListener("storage", function (event) {
+
+            if (event.key === CART_CLEAR_KEY) {
+                renderCart();
+            }
+
+            if (event.key === PENDING_ORDER_KEY) {
+                pendingWhatsAppConfirmation = Boolean(event.newValue);
+            }
+
+        });
 
         // =========================================
         // CHANGE QUANTITY
@@ -1729,7 +1876,43 @@
                 "?text=" +
                 encodeURIComponent(orderMessage);
 
-            window.open(whatsappURL, "_blank");
+            pendingWhatsAppConfirmation = true;
+
+            try {
+                localStorage.setItem(PENDING_ORDER_KEY, String(Date.now()));
+            } catch (error) {
+                console.warn(
+                    "Could not save the WhatsApp confirmation state.",
+                    error
+                );
+                alert(
+                    "Keep this page open after opening WhatsApp so you can " +
+                    "confirm the order and clear your chocolate box."
+                );
+            }
+
+            const whatsappWindow = window.open(whatsappURL, "_blank");
+
+            if (!whatsappWindow) {
+                pendingWhatsAppConfirmation = false;
+
+                try {
+                    localStorage.removeItem(PENDING_ORDER_KEY);
+                } catch (error) {
+                    console.warn(
+                        "Could not clear the pending WhatsApp order.",
+                        error
+                    );
+                }
+
+                alert(
+                    "WhatsApp could not be opened. Allow pop-ups for this " +
+                    "site and try again. Your chocolate box is unchanged."
+                );
+                return;
+            }
+
+            whatsappWindow.opener = null;
 
         });
 
@@ -1738,6 +1921,10 @@
         // =========================================
 
         renderCart();
+
+        if (pendingWhatsAppConfirmation) {
+            setTimeout(confirmWhatsAppOrderSent, 0);
+        }
 
     });
     </script>
